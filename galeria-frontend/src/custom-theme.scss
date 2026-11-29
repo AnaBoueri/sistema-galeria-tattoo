@@ -1,0 +1,36 @@
+
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@use '../theme-colors' as theme;
+
+// Inicializa a estrutura base do Angular Material
+@include mat.core();
+
+// Aplica o novo tema M3 em nível global (HTML)
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light, // Ou 'dark'
+      primary: theme.$primary-palette,
+      tertiary: theme.$tertiary-palette,
+    ),
+    typography: (
+      plain-family: 'Roboto, sans-serif',
+    ),
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  color-scheme: light;
+
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
